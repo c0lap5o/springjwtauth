@@ -1,0 +1,6 @@
+C:\Users\PedroColaço\Documents\GitHub\springjwtauth\rest-api\src\main\java\com\c0lap5o\JWTAuthenticationBackend\authentication\controller\AuthController.java
+C:\Users\PedroColaço\Documents\GitHub\springjwtauth\rest-api\src\main\java\com\c0lap5o\JWTAuthenticationBackend\authentication\dto\response\MessageResponse.java
+C:\Users\PedroColaço\Documents\GitHub\springjwtauth\rest-api\src\main\java\com\c0lap5o\JWTAuthenticationBackend\authentication\dto\request\LoginRequest.java
+C:\Users\PedroColaço\Documents\GitHub\springjwtauth\rest-api\src\main\java\com\c0lap5o\JWTAuthenticationBackend\authentication\controller\TestController.java
+C:\Users\PedroColaço\Documents\GitHub\springjwtauth\rest-api\src\main\java\com\c0lap5o\JWTAuthenticationBackend\exception\UsernameTakenException.java
+C:\Users\PedroColaço\Documents\GitHub\springjwtauth\rest-api\src\main\java\com\c0lap5o\JWTAuthenticationBackend\exception\AccountEmailAlreadyRegistered.java

@@ -1,0 +1,57 @@
+spring:
+  config:
+    import: optional:classpath:../../../../../secrets/application-dev.secrets
+  datasource:
+    url: jdbc:mariadb://localhost:3306/jahcloud?createDatabaseIfNotExist=true
+    username: ${dbusername}
+    password: ${dbpassword}
+    driver-class-name: org.mariadb.jdbc.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.MariaDBDialect
+    defer-datasource-initialization: true
+    hibernate:
+      ddl-auto: create
+
+
+  sql:
+    init:
+      mode: always
+      #schema-locations: classpath:schema-test.sql
+      data-locations: classpath:test-data.sql
+  logging:
+    level:
+      root: DEBUG
+      org.springframework: DEBUG
+      org.hibernate: DEBUG
+  autoconfigure:
+    exclude:
+      - com.giffing.bucket4j.spring.boot.starter.config.Bucket4JAutoConfiguration
+      - com.giffing.bucket4j.spring.boot.starter.config.metrics.Bucket4jMetricsAutoConfiguration
+      - org.redisson.spring.starter.RedissonAutoConfiguration
+      - org.redisson.spring.starter.RedissonAutoConfigurationCustomizer
+app:
+  jwt:
+    includeRoles: true
+    algorithm: HS256
+    issuer: web
+    audience: ""
+    clockSkewSeconds: 60
+    publicKeyPem: ""
+    privateKeyPem: ""
+  jwtSecret: ${jwtsecret}
+  jwtExpirationMs: 900000
+  cors:
+    allowed-origins:
+      - http://localhost:8085
+
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui
+  api-docs:
+    path: /api-docs
+  packages-to-scan: com.c0lap5o.JWTAuthenticationBackend.controller
+
+# Ensure any accidental Bucket4j starter presence is disabled on dev
+bucket4j:
+  enabled: false

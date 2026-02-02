@@ -1,0 +1,6 @@
+com\c0lap5o\JWTAuthenticationBackend\ProdNoRedisDIBootstrap.class
+com\c0lap5o\JWTAuthenticationBackend\RateLimitServiceRedisNoConfigImpl.class
+com\c0lap5o\JWTAuthenticationBackend\RateLimitServiceRedisImpl.class
+com\c0lap5o\JWTAuthenticationBackend\ProdNoRedisProfileConfig.class
+com\c0lap5o\JWTAuthenticationBackend\RateLimitServiceInMemmoryImpl.class
+com\c0lap5o\JWTAuthenticationBackend\WebSecurityConfigPrdImpl.class

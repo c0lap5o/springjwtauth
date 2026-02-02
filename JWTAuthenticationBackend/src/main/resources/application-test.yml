@@ -1,4 +1,9 @@
 spring:
+  config:
+    import: 
+    - optional:classpath:application-default.secrets
+    - optional:classpath:application-test.secrets
+    - optional:file:./secrets/application-test.secrets
   datasource:
     url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
     driver-class-name: org.h2.Driver
@@ -24,5 +29,23 @@ spring:
       org.springframework: DEBUG
       org.hibernate: DEBUG
 app:
-  jwtSecret: ======================MYREALLYBIGSECRETKEY====================
-  jwtExpirationMs: 900000
+  jwt:
+    # 32-byte Base64 secret (256-bit) for HS256 in tests
+    jwtSecret: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+    jwtExpirationMs: 900000
+    # Algorithm to use for JWT: HS256 (default) or RS256
+    algorithm: HS256
+    # Expected issuer claim (iss)
+    issuer: web
+    # Expected audience claim (aud); empty means not required
+    audience: ""
+    # Allowed clock skew (seconds) when validating tokens
+    clockSkewSeconds: 60
+    # Whether to include roles in access token (minimize claims by default)
+    includeRoles: false
+    # RS256 keys (only required if algorithm=RS256). Provide as Base64 (PEM content without headers) or full PEM string.
+    publicKeyPem: ""
+    privateKeyPem: ""
+    cors:
+      allowed-origins:
+        - http://localhost:8085

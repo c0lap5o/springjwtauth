@@ -1,0 +1,11 @@
+com\c0lap5o\JWTAuthenticationBackend\entities\ERole.class
+com\c0lap5o\JWTAuthenticationBackend\entities\Role$RoleBuilder.class
+com\c0lap5o\JWTAuthenticationBackend\repositories\UserRepository.class
+com\c0lap5o\JWTAuthenticationBackend\mapper\UserModelMapperConfig$1.class
+com\c0lap5o\JWTAuthenticationBackend\dto\UserDto$UserDtoBuilder.class
+com\c0lap5o\JWTAuthenticationBackend\entities\Role.class
+com\c0lap5o\JWTAuthenticationBackend\entities\User$UserBuilder.class
+com\c0lap5o\JWTAuthenticationBackend\entities\User.class
+com\c0lap5o\JWTAuthenticationBackend\mapper\UserModelMapperConfig.class
+com\c0lap5o\JWTAuthenticationBackend\dto\UserDto.class
+com\c0lap5o\JWTAuthenticationBackend\repositories\RoleRepository.class

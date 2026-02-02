@@ -1,0 +1,61 @@
+app:
+  jwt:
+    includeRoles: true
+    algorithm: HS256
+    issuer: web
+    audience: "batatas"
+    clockSkewSeconds: 60
+    publicKeyPem: ""
+    privateKeyPem: ""
+    jwtSecret: "YnV5ZmFzdGVyc3RhZ2Vjb3JyZWN0c2xlZXBzdGVlcHdoZWVsY29tcGxleGZvcmJlaW5nZ3Jhdml0eWNsZWFuYXRlbWFzdGVybWlkZGxlYmlyZHNwcmluY2lwbGVldmVyeWRyb3B1cGZyb250cmVzcGVjdHdoZXJldmVycm9vZnN5c3RlbXNlY3Rpb25wbGF0ZXN3aW15b3VuZ2VybWlzc2luZ2ljZW1vZGVybnVwY3V0dGluZ3BlcmhhcHNmaWVyY2Vub3Nlc21hbGxlc3Rjcm9zc3JpdmVybWludXRlYWZ0ZXJ0aGVtZHJvdmVsb2NhdGlvbmxpa2VseWZvb3RiYQ=="
+    jwtExpirationMs: 900000
+
+  cors:
+    allowed-origins:
+      - "*" # allow all in tests
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: password
+  data:
+    redis:
+      # No Redis in tests; omit host/port to avoid type conversion issues
+      host: "localhost"
+      port: 6379
+
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    defer-datasource-initialization: true
+    hibernate:
+      ddl-auto: create-drop
+
+  h2:
+    console:
+      enabled: true
+
+  sql:
+    init:
+      mode: always
+      data-locations: classpath:test-data.sql
+
+logging:
+  level:
+    org.springframework.boot.context.config: TRACE
+    org.springframework.core.env: DEBUG
+    org:
+      springframework:
+        security: DEBUG
+        boot:
+          context:
+            config: TRACE
+        core:
+          env: DEBUG
+        web:
+          servlet:
+            mvc:
+              method:
+                annotation:
+                  RequestMappingHandlerMapping: DEBUG

@@ -1,0 +1,8 @@
+com\c0lap5o\JWTAuthenticationBackend\exception\UsernameTakenException.class
+com\c0lap5o\JWTAuthenticationBackend\authentication\controller\TestController.class
+com\c0lap5o\JWTAuthenticationBackend\exception\AccountEmailAlreadyRegistered.class
+com\c0lap5o\JWTAuthenticationBackend\authentication\dto\request\LoginRequest.class
+com\c0lap5o\JWTAuthenticationBackend\authentication\dto\response\MessageResponse.class
+com\c0lap5o\JWTAuthenticationBackend\authentication\dto\request\LoginRequest$LoginRequestBuilder.class
+com\c0lap5o\JWTAuthenticationBackend\authentication\controller\AuthController.class
+com\c0lap5o\JWTAuthenticationBackend\authentication\dto\response\MessageResponse$MessageResponseBuilder.class

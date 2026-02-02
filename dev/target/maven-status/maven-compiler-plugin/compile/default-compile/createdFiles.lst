@@ -1,0 +1,6 @@
+com\c0lap5o\JWTAuthenticationBackend\DevEngine\DevDIBootstrap.class
+com\c0lap5o\JWTAuthenticationBackend\documentation\OpenApiConfig.class
+com\c0lap5o\JWTAuthenticationBackend\DataLoader.class
+com\c0lap5o\JWTAuthenticationBackend\config\DevAppConfig.class
+com\c0lap5o\JWTAuthenticationBackend\security\WebSecurityConfigDevImpl.class
+com\c0lap5o\JWTAuthenticationBackend\service\RateLimitServiceDevImpl.class

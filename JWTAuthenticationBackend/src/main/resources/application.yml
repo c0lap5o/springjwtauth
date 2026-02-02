@@ -1,3 +1,8 @@
 spring:
+  config:
+    import:
+      - optional:classpath:application-default.secrets
+      - optional:classpath:application.secrets
+      - optional:file:./secrets/application.secrets
   profiles:
-    active: dev
+    active: ${SPRING_PROFILES_ACTIVE:dev}

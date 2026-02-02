@@ -1,15 +1,18 @@
 spring:
-  datasource:
+  h2:
+    console:
+      enabled: false
+  config:
+   datasource:
     url: jdbc:mariadb://localhost:3306/jahcloud?createDatabaseIfNotExist=true
-    username: testuser
-    password: batata
-    driver-class-name: org.mariadb.jdbc.Driver
+    username: ${dbusername}
+    password: ${dbpassword}
+    #driver-class-name: org.mariadb.jdbc.Driver
   jpa:
-    database-platform: org.hibernate.dialect.MariaDBDialect
+    #database-platform: org.hibernate.dialect.MariaDBDialect
     defer-datasource-initialization: true
     hibernate:
       ddl-auto: create
-
   sql:
     init:
       mode: always
@@ -17,16 +20,50 @@ spring:
       data-locations: classpath:test-data.sql
   logging:
     level:
+      org:
+        springframework:
+          boot:
+            context:
+              config: TRACE
+        core:
+          env: DEBUG
       root: DEBUG
-      org.springframework: DEBUG
-      org.hibernate: DEBUG
+      hibernate: DEBUG
+
+  autoconfigure:
+    exclude:
+      - com.giffing.bucket4j.spring.boot.starter.config.Bucket4JAutoConfiguration
+      - com.giffing.bucket4j.spring.boot.starter.config.metrics.Bucket4jMetricsAutoConfiguration
+      - org.redisson.spring.starter.RedissonAutoConfiguration
+      - org.redisson.spring.starter.RedissonAutoConfigurationCustomizer
 app:
-  jwtSecret: ======================MYREALLYBIGSECRETKEY==================
-  jwtExpirationMs: 900000
+  jwt:
+    includeRoles: true
+    algorithm: HS256
+    issuer: web
+    audience: ""
+    clockSkewSeconds: 60
+    publicKeyPem: ""
+    privateKeyPem: ""
+    jwtsecret: YnV5ZmFzdGVyc3RhZ2Vjb3JyZWN0c2xlZXBzdGVlcHdoZWVsY29tcGxleGZvcmJlaW5nZ3Jhdml0eWNsZWFuYXRlbWFzdGVybWlkZGxlYmlyZHNwcmluY2lwbGVldmVyeWRyb3B1cGZyb250cmVzcGVjdHdoZXJldmVycm9vZnN5c3RlbXNlY3Rpb25wbGF0ZXN3aW15b3VuZ2VybWlzc2luZ2ljZW1vZGVybnVwY3V0dGluZ3BlcmhhcHNmaWVyY2Vub3Nlc21hbGxlc3Rjcm9zc3JpdmVybWludXRlYWZ0ZXJ0aGVtZHJvdmVsb2NhdGlvbmxpa2VseWZvb3RiYQ==
+    #${jwtSecret}
+    jwtExpirationMs: 900000
+    # Also support top-level placeholder resolution if needed by some older parts, 
+    # but primarily ensure app.jwt.* is populated.
+    # jwtSecret: ${jwtsecret}
+    # jwtExpirationMs: 900000
+  cors:
+    allowed-origins:
+      - http://localhost:8085
+
 
 springdoc:
   swagger-ui:
     path: /swagger-ui
   api-docs:
     path: /api-docs
-  packages-to-scan: com.c0lap5o.JahCloud.controller
+  packages-to-scan: com.c0lap5o.JWTAuthenticationBackend.authentication.controller
+
+# Ensure any accidental Bucket4j starter presence is disabled on dev
+bucket4j:
+  enabled: false
