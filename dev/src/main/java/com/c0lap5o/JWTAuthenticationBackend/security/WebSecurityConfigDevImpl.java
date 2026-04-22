@@ -27,6 +27,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import com.c0lap5o.JWTAuthenticationBackend.session.SessionFilterDevImplementation;
 import org.springframework.security.web.servlet.util.matcher.MvcRequestMatcher;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
@@ -67,6 +68,8 @@ public class WebSecurityConfigDevImpl implements WebSecurityConfig {
 
     private final RateLimitService rateLimitService;
 
+        private final SessionFilterDevImplementation sessionFilter;
+
     @Autowired
         public WebSecurityConfigDevImpl(final PublicEndpointRegistry publicEndpointRegistry,
                                         final Environment env,
@@ -74,7 +77,8 @@ public class WebSecurityConfigDevImpl implements WebSecurityConfig {
                                         final UserDetailsService userDetailsService,
                                         final AuthEntryPointJwt unauthorizedHandler,
                                         final AuthTokenFilter authTokenFilter,
-                                        final RateLimitService rateLimitService) {
+                                        final RateLimitService rateLimitService,
+                                        final SessionFilterDevImplementation sessionFilter) {
         this.publicEndpointRegistry = publicEndpointRegistry;
         this.env = env;
         this.introspector = introspector;
@@ -84,6 +88,7 @@ public class WebSecurityConfigDevImpl implements WebSecurityConfig {
         this.rateLimitService = rateLimitService;
         this.mvc = mvc(this.introspector);
         this.authTokenFilter = authTokenFilter;
+        this.sessionFilter = sessionFilter;
 
     }
 
@@ -196,7 +201,7 @@ public class WebSecurityConfigDevImpl implements WebSecurityConfig {
         http
                 .csrf(AbstractHttpConfigurer::disable)
                 .exceptionHandling(e -> e.authenticationEntryPoint(unauthorizedHandler))
-                .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.ALWAYS))
                 .authorizeHttpRequests(auth -> {
                     // Allow discovered public endpoints
                     for (PublicEndpointRegistry.PublicMapping pm : publicEndpointRegistry.getPublicMappings()) {
@@ -226,6 +231,7 @@ public class WebSecurityConfigDevImpl implements WebSecurityConfig {
                 // Ensure rate limiting runs before JWT authentication filter
                 .addFilterBefore(rateLimitFilter(), UsernamePasswordAuthenticationFilter.class)
                 .addFilterBefore(authTokenFilter, UsernamePasswordAuthenticationFilter.class)
+                .addFilterAfter(sessionFilter, AuthTokenFilter.class)
                 .cors(withDefaults -> withDefaults.configurationSource(corsConfigurationSource()));
 
         return http.build();

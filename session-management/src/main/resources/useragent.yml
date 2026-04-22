@@ -1,0 +1,21 @@
+browsers:
+  chrome: "chrome/"
+  firefox: "firefox/"
+  safari: "safari/"
+  edge: "edg/"
+  opera: "opera/,opr/"
+  ie: "msie,trident/"
+  chrome-mobile: "android,chrome"
+  safari-mobile: "iphone,ipad"
+
+devices:
+  mobile: "mobile,android,iphone"
+  tablet: "tablet,ipad"
+  desktop: "windows,mac,linux"
+
+os:
+  windows: "windows"
+  mac: "macintosh,mac os"
+  linux: "linux"
+  ios: "iphone,ipad"
+  android: "android"

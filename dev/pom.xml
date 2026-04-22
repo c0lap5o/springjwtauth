@@ -12,7 +12,6 @@
     </parent>
 
     <artifactId>dev</artifactId>
-
     <dependencies>
         <dependency>
             <groupId>com.c0lap5o</groupId>
@@ -30,6 +29,10 @@
         <dependency>
             <groupId>io.swagger.core.v3</groupId>
             <artifactId>swagger-models-jakarta</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.c0lap5o</groupId>
+            <artifactId>session-management</artifactId>
         </dependency>
     </dependencies>
 

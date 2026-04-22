@@ -1,0 +1,10 @@
+com\c0lap5o\manager\SessionManager.class
+com\c0lap5o\domain\Session.class
+com\c0lap5o\manager\AuthSessionManager.class
+com\c0lap5o\utils\SessionUtils.class
+com\c0lap5o\useragent\UserAgentConfig.class
+com\c0lap5o\domain\ClientSession$ClientSessionBuilder.class
+com\c0lap5o\domain\ClientSession.class
+com\c0lap5o\useragent\YamlPropertySourceFactory.class
+com\c0lap5o\manager\ClientSessionManager.class
+com\c0lap5o\useragent\UserAgentConfigUtils.class

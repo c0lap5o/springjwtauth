@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.c0lap5o.manager.ClientSessionManagerTest
+-------------------------------------------------------------------------------
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.099 s - in com.c0lap5o.manager.ClientSessionManagerTest

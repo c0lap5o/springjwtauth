@@ -1,7 +1,7 @@
 spring:
   config:
     import: 
-    - optional:classpath:application-default.secrets
+    - optional:classpath:application-default.properties
     - optional:classpath:application-test.secrets
     - optional:file:./secrets/application-test.secrets
   datasource:
